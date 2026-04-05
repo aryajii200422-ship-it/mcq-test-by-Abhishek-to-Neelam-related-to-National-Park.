@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCQ Test App</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; padding:20px; }
+    .container { max-width:700px; margin:auto; background:#fff; padding:20px; border-radius:10px; }
+    .question { font-size:18px; margin-bottom:10px; }
+    .option { margin:5px 0; padding:5px; border-radius:5px; }
+    .correct { background-color: #c8f7c5; }
+    .wrong { background-color: #f7c5c5; }
+    .message { margin-top:20px; font-size:18px; font-weight:bold; }
+    button { padding:10px 15px; margin-top:10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>MCQ Test</h2>
+
+  <div id="quiz"></div>
+  <button onclick="nextQuestion()">Next</button>
+  <h3 id="result"></h3>
+  <div id="message" class="message"></div>
+</div>
+
+<script>
+let questions = [
+  {
+    question: "भारत का पहला राष्ट्रीय उद्यान कौन सा है?",
+    options: ["काजीरंगा", "जिम कॉर्बेट", "रणथंभौर", "गिर"],
+    answer: "जिम कॉर्बेट"
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  document.getElementById('message').innerText = "";
+
+  if (current >= questions.length) {
+    document.getElementById('quiz').innerHTML = '';
+    document.getElementById('result').innerText = "Your Score: " + score + "/" + questions.length;
+    return;
+  }
+
+  let q = questions[current];
+  let html = `<div class='question'>${q.question}</div>`;
+  q.options.forEach(opt => {
+    html += `<div class='option'><input type='radio' name='opt' value='${opt}' onclick='checkAnswer(this)'> ${opt}</div>`;
+  });
+  document.getElementById('quiz').innerHTML = html;
+}
+
+function checkAnswer(selectedOption){
+  let options = document.querySelectorAll('.option');
+  let correctAnswer = questions[current].answer;
+
+  options.forEach(optDiv => {
+    let text = optDiv.innerText.trim();
+    if(text === correctAnswer){
+      optDiv.classList.add('correct');
+    }
+  });
+
+  if(selectedOption.value !== correctAnswer){
+    selectedOption.parentElement.classList.add('wrong');
+    document.getElementById('message').innerText = "समझदार बन सकते हो 😅";
+  } else {
+    score++;
+    document.getElementById('message').innerText = "समझदार हो तुम 😎";
+  }
+}
+
+function nextQuestion() {
+  current++;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
